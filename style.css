@@ -151,3 +151,16 @@ h3.sub { margin: 1.8em 0 .5em; font-size: 1.02rem; letter-spacing: .01em; }
 details[open] { border-color: var(--edge); }
 details summary { list-style-position: outside; }
 @media (max-width: 720px) { .split { grid-template-columns: 1fr; } .try .tr { grid-template-columns: 1fr; gap: 4px; } .try .th { display: none; } }
+/* website refresh (27 Nov): one capability per section, text beside a real screenshot */
+.feat { display: grid; grid-template-columns: 1fr 300px; gap: 28px; align-items: center; }
+.feat.flip { grid-template-columns: 300px 1fr; } .feat.flip .ftext { order: 2; }
+.feat p:not(.eyebrow) { color: var(--muted); } .feat .steps { margin: 6px 0 0; }
+.shot { margin: 0; padding: 6px; border-radius: 30px; background: linear-gradient(150deg, #2c3732, #0a0e0c); box-shadow: 0 0 0 1px rgba(255,255,255,.10), 0 24px 60px rgba(0,0,0,.5), 0 0 40px var(--glow); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 24px; }
+.label { display: inline-block; font-size: .85rem; color: var(--ink) !important; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.ainote { font-size: .9rem; border-left: 3px solid var(--owe); padding-left: 10px; }
+@media (max-width: 720px) {
+  .feat, .feat.flip { grid-template-columns: 1fr; gap: 16px; } .feat.flip .ftext { order: 0; }
+  .shot { max-width: 280px; margin: 0 auto; border-radius: 26px; padding: 5px; } .shot img { border-radius: 21px; }
+}
+:root[data-look="matrix"] .shot, :root[data-look="matrix"] .shot img { border-radius: 4px; }
