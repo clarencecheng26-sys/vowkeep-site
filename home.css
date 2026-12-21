@@ -152,7 +152,7 @@ dialog img{display:block;width:100%}
  .section{padding-block:clamp(56px,7vh,100px)}
  .tabs{margin-block:28px 18px}.tabrow{margin-block:28px 18px}
  .step p{font-size:1.02rem}
- .preview{min-height:0;height:540px}
+ .preview{min-height:0;height:600px}
  .zoom img{max-height:440px}.zoom #cards{max-height:480px}.zoom #language{max-height:470px} /* 21 Dec (owner's photos: "half cut"): the screens keep their size; on a short window the page scrolls a little instead */
  .switch{margin:24px auto 30px}
  .plan{padding:26px 24px}.price{padding:16px 0;margin-bottom:16px}.amt{font-size:clamp(1.9rem,2.6vw,2.5rem)}
@@ -247,3 +247,10 @@ html.motion main>section.rv.shown{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.playbtn{display:none!important}html.motion main>section.rv{opacity:1;transform:none}}
 /* 21 Dec (review): the four steps sit in one grid cell, the hidden ones invisible but still taking room, so the tallest sets the height in every look and width and nothing below them moves */
 #steps{display:grid}#steps>.step{grid-area:1/1;min-height:0}#steps>.step[hidden]{display:block!important;visibility:hidden}
+/* 21 Dec (owner: "unable to see fully how the app is"): each step is one whole phone screen (390 x 844, site/img/tour-*.png),
+   shown uncut in a phone-shaped frame; one height everywhere, so nothing moves when the step changes */
+.preview{--ph:500px}
+@media(min-width:761px){.preview{--ph:556px}}
+.preview .zoom,.preview .zoom:has(#cards:not([hidden])),.preview .zoom:has(#language:not([hidden])){width:auto;height:var(--ph);aspect-ratio:390/844;border-radius:36px;border:6px solid #1b2320;box-shadow:0 22px 50px #0009,0 0 0 1px #ffffff26}
+.preview .zoom img,.preview .zoom #cards,.preview .zoom #language{width:100%;height:100%;max-height:none;object-fit:cover;object-position:top}
+:root[data-look=matrix] .preview .zoom{border-radius:6px;border-color:#0f5a1c}
