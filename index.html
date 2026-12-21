@@ -73,10 +73,13 @@
 <div class="tourtext">
 <p class="eyebrow">How it works</p>
 <h2 id="tourtitle">From a name card to a follow-up.</h2>
+<div class="tabrow">
 <div class="tabs" role="group" aria-label="Show a step">
 <button type="button" data-step="cards" aria-pressed="true">Scan</button><button type="button" data-step="event" aria-pressed="false">Event</button><button type="button" data-step="day" aria-pressed="false">Today</button><button type="button" data-step="language" aria-pressed="false">Draft</button>
 </div>
-<div aria-live="polite">
+<button type="button" class="playbtn" id="playbtn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pause</span></button>
+</div>
+<div id="steps" aria-live="off">
 <div class="step" id="step-cards"><h3 id="h-cards">Meet Chen Wei at the expo.</h3><p>Scan his name card and type one line: he needs a quote for 40 containers a month from Shanghai to Singapore. VowKeep saves him with his card and a date to follow up.</p><p class="small-note">Several cards in one photo? Up to 10 at once on Plus (uses AI).</p></div>
 <div class="step" id="step-event" hidden><h3 id="h-event">Find everyone you met.</h3><p>Turn on event mode and name the event. Every card you scan is tagged with the Asia Logistics Expo, and one card on Today gathers them all, with a follow-up for each person.</p></div>
 <div class="step" id="step-day" hidden><h3 id="h-day">Your day, in order.</h3><p>Today puts your meetings, follow-ups and promises in one list, most urgent first. Tap Done when it’s done, or Later to move it.</p></div>
@@ -183,13 +186,41 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classLi
 /* the four steps */
 var names={day:'Today',event:'Event mode',cards:'Name card',language:'Draft in Chinese'};
 var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-all('[data-step]').forEach(function(b){b.addEventListener('click',function(){
- var k=b.dataset.step;press(b,'[data-step]');
+var tabs=all('[data-step]'),tabBox=one('.tabs'),playBtn=one('#playbtn');
+function show(k){
+ press(one('[data-step='+k+']'),'[data-step]');
  all('.step').forEach(function(el){el.hidden=el.id!=='step-'+k});
  all('.zoom img').forEach(function(im){im.hidden=im.id!==(k==='day'?'dayPreview':k)});
  var zoom=one('.zoom');zoom.dataset.enlarge=k;zoom.setAttribute('aria-label','Enlarge the '+names[k]+' screen');
  if(!reduce&&zoom.animate)zoom.animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
-})});
+}
+/* the steps play by themselves every 5 seconds while the section is in view, until the visitor taps a step or Pause
+   (owner, 20 Dec); never with Reduce Motion on; Pause is there because the content moves on its own (WCAG 2.2.2) */
+var STEP=5000,timer=null,stopped=reduce,inView=false;
+if(reduce)one('#steps').setAttribute('aria-live','polite'); // read out only the steps a visitor picks, never every 5 seconds
+function playing(){return !stopped&&inView&&!document.hidden}
+function tick(){var i=tabs.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});show(tabs[(i+1)%tabs.length].dataset.step);restartFill()}
+function restartFill(){tabBox.classList.remove('auto');void tabBox.offsetWidth;if(!stopped)tabBox.classList.add('auto')}
+function sync(){clearInterval(timer);timer=null;tabBox.classList.toggle('paused',!playing());if(playing())timer=setInterval(tick,STEP)}
+function stop(){one('#steps').setAttribute('aria-live','polite');stopped=true;tabBox.classList.remove('auto','paused');playBtn.hidden=true;sync()}
+tabs.forEach(function(b){b.addEventListener('click',function(){stop();show(b.dataset.step)})});
+if(!reduce&&'IntersectionObserver' in window){
+ tabBox.style.setProperty('--step',STEP/1000+'s');playBtn.hidden=false;restartFill();
+ playBtn.addEventListener('click',function(){
+  var paused=playBtn.getAttribute('aria-pressed')==='true';
+  if(paused){stopped=false;playBtn.setAttribute('aria-pressed','false');playBtn.querySelector('span').textContent='Pause';playBtn.querySelector('path').setAttribute('d','M8 5v14M16 5v14');restartFill()}
+  else{stopped=true;playBtn.setAttribute('aria-pressed','true');playBtn.querySelector('span').textContent='Play';playBtn.querySelector('path').setAttribute('d','M7 5l12 7-12 7Z')}
+  sync()});
+ var tourSeen=new IntersectionObserver(function(es){inView=es[0].isIntersecting;sync()},{threshold:.35});tourSeen.observe(one('#tour'));
+ document.addEventListener('visibilitychange',sync);
+}
+/* sections rise in as they come into view (only with the script and without Reduce Motion; one already on screen shows at once) */
+if(!reduce&&'IntersectionObserver' in window){
+ root.classList.add('motion');
+ var secs=all('main > section:not(.hero)');
+ var rise=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}})},{threshold:.08});
+ secs.forEach(function(x){x.classList.add('rv');if(x.getBoundingClientRect().top<innerHeight)x.classList.add('shown');else rise.observe(x)});
+}
 /* tap a screen to enlarge it */
 var dialog=one('dialog');
 all('[data-enlarge]').forEach(function(b){b.addEventListener('click',function(){
