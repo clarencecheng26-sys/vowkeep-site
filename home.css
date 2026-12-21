@@ -262,3 +262,19 @@ html.motion main>section.rv.shown{opacity:1;transform:none}
  #tour .preview{--ph:clamp(380px,calc(100svh - 81px - 2 * clamp(24px,4vh,72px) - 48px),556px);height:calc(var(--ph) + 40px)}
  
 }
+/* 21 Dec (owner: "this can be slimmer ... so that the plans can shift higher"): on laptops and desktops the plans fit one window
+   (about 1260 x 550, Windows at 150 %) when Plans is pressed: the heading and Monthly / Yearly on one line, tighter cards */
+@media(min-width:761px){
+ #plans.section{padding-block:clamp(18px,3vh,56px)}
+ #plans .eyebrow{margin-bottom:6px}
+ .planhead{display:flex;justify-content:center;align-items:center;gap:12px 28px;flex-wrap:wrap;margin-bottom:clamp(14px,2.4vh,28px)}
+ .planhead h2{font-size:clamp(1.6rem,2.3vw,2.3rem)}
+ .planhead .switch{margin:0}.planhead .switch button{padding:7px 18px;font-size:.88rem}
+ #plans .plan{padding:16px 22px 18px}
+ #plans .plan h3{font-size:1.15rem}
+ #plans .price{padding:6px 0 10px;margin-bottom:8px}
+ #plans .amt{font-size:clamp(1.55rem,1.9vw,2.05rem)}
+ #plans .prices li{margin-top:5px;font-size:.92rem;line-height:1.35}
+ #plans .prices li svg{width:16px}
+ #plans .terms{margin-top:14px;font-size:.84rem}
+}
