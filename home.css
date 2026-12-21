@@ -152,8 +152,8 @@ dialog img{display:block;width:100%}
  .section{padding-block:clamp(56px,7vh,100px)}
  .tabs{margin-block:28px 18px}.tabrow{margin-block:28px 18px}
  .step p{font-size:1.02rem}
- .preview{min-height:0;height:clamp(400px,64vh,540px)}
- .zoom img,.zoom #cards,.zoom #language{max-height:min(440px,calc(64vh - 70px))}
+ .preview{min-height:0;height:540px}
+ .zoom img{max-height:440px}.zoom #cards{max-height:480px}.zoom #language{max-height:470px} /* 21 Dec (owner's photos: "half cut"): the screens keep their size; on a short window the page scrolls a little instead */
  .switch{margin:24px auto 30px}
  .plan{padding:26px 24px}.price{padding:16px 0;margin-bottom:16px}.amt{font-size:clamp(1.9rem,2.6vw,2.5rem)}
  .prices li{margin-top:10px;font-size:.97rem}
