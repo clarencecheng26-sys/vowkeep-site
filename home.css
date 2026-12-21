@@ -147,8 +147,8 @@ dialog img{display:block;width:100%}
  h3{font-size:1.4rem}
  .lead{font-size:clamp(1.02rem,1.25vw,1.18rem);margin-top:18px}
  .tag{margin-bottom:18px}.actions{margin-top:26px}.btn{min-height:50px}.fine{margin-top:14px}
- .intro{min-height:clamp(520px,calc(100svh - 81px),760px);padding-block:clamp(28px,4.5vh,64px)}
- .stage{--size:clamp(210px,min(21vw,calc((100svh - 150px) * .49)),300px)}
+ .intro{min-height:clamp(440px,calc(100svh - 81px),760px);padding-block:clamp(24px,4vh,64px)}
+ .stage{--size:clamp(200px,min(21vw,calc((100svh - 190px) * .45)),300px)}
  .section{padding-block:clamp(56px,7vh,100px)}
  .tabs{margin-block:28px 18px}.tabrow{margin-block:28px 18px}
  .step p{font-size:1.02rem}
@@ -254,3 +254,11 @@ html.motion main>section.rv.shown{opacity:1;transform:none}
 .preview .zoom,.preview .zoom:has(#cards:not([hidden])),.preview .zoom:has(#language:not([hidden])){width:auto;height:var(--ph);aspect-ratio:390/844;border-radius:36px;border:6px solid #1b2320;box-shadow:0 22px 50px #0009,0 0 0 1px #ffffff26}
 .preview .zoom img,.preview .zoom #cards,.preview .zoom #language{width:100%;height:100%;max-height:none;object-fit:cover;object-position:top}
 :root[data-look=matrix] .preview .zoom{border-radius:6px;border-color:#0f5a1c}
+/* 21 Dec (owner, a screenshot at 100 % zoom: "so that even user is using 100% size can still see this"): on laptops and desktops
+   How it works fits the window under the top bar. The phone grows and shrinks with the window height (always the whole screen,
+   never cut), between 380 and 556 px; the section's own spacing shrinks on short windows. */
+@media(min-width:761px){
+ #tour.section{padding-block:clamp(24px,4vh,72px)}
+ #tour .preview{--ph:clamp(380px,calc(100svh - 81px - 2 * clamp(24px,4vh,72px) - 48px),556px);height:calc(var(--ph) + 40px)}
+ 
+}
