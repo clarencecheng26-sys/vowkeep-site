@@ -201,7 +201,8 @@ if(reduce)one('#steps').setAttribute('aria-live','polite'); // read out only the
 function playing(){return !stopped&&inView&&!document.hidden}
 function tick(){var i=tabs.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});show(tabs[(i+1)%tabs.length].dataset.step);restartFill()}
 function restartFill(){tabBox.classList.remove('auto');void tabBox.offsetWidth;if(!stopped)tabBox.classList.add('auto')}
-function sync(){clearInterval(timer);timer=null;tabBox.classList.toggle('paused',!playing());if(playing())timer=setInterval(tick,STEP)}
+var wasPlaying=false;
+function sync(){var now=playing();clearInterval(timer);timer=null;if(now&&!wasPlaying)restartFill();tabBox.classList.toggle('paused',!now);if(now)timer=setInterval(tick,STEP);wasPlaying=now} /* on resume the line starts again with the timer */
 function stop(){one('#steps').setAttribute('aria-live','polite');stopped=true;tabBox.classList.remove('auto','paused');playBtn.hidden=true;sync()}
 tabs.forEach(function(b){b.addEventListener('click',function(){stop();show(b.dataset.step)})});
 if(!reduce&&'IntersectionObserver' in window){
@@ -211,7 +212,7 @@ if(!reduce&&'IntersectionObserver' in window){
   if(paused){stopped=false;playBtn.setAttribute('aria-pressed','false');playBtn.querySelector('span').textContent='Pause';playBtn.querySelector('path').setAttribute('d','M8 5v14M16 5v14');restartFill()}
   else{stopped=true;playBtn.setAttribute('aria-pressed','true');playBtn.querySelector('span').textContent='Play';playBtn.querySelector('path').setAttribute('d','M7 5l12 7-12 7Z')}
   sync()});
- var tourSeen=new IntersectionObserver(function(es){inView=es[0].isIntersecting;sync()},{threshold:.35});tourSeen.observe(one('#tour'));
+ var tourSeen=new IntersectionObserver(function(es){inView=es[0].isIntersecting&&es[0].intersectionRatio>=.35;sync()},{threshold:[0,.35]}); /* plays only when a third of the section shows */tourSeen.observe(one('#tour'));
  document.addEventListener('visibilitychange',sync);
 }
 /* sections rise in as they come into view (only with the script and without Reduce Motion; one already on screen shows at once) */
