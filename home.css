@@ -278,3 +278,164 @@ html.motion main>section.rv.shown{opacity:1;transform:none}
  #plans .prices li svg{width:16px}
  #plans .terms{margin-top:14px;font-size:.84rem}
 }
+/* ===== 21 Dec: the mixed design, in one place =====
+   Owner: the first website's character ("I some how like your earlier design") on today's layout, the good parts of the owner's
+   refined page, then "a lot of space for the mobile site", "the float cards are too large and blocking the screens" and an
+   independent review. Order: all sizes, laptops (761 px and up), tablets (761-900), wide (1101 and up), phones (760 and down),
+   Matrix look. Nothing here changes a height when the How it works step changes. */
+
+/* a faint grid under a soft green glow (none in the Matrix look) */
+body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 520px at 50% -80px,#2fd27a1f,transparent 72%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:auto,44px 44px,44px 44px}
+
+/* opening: the large logo beside the beta line; the notes slide in and float once */
+.brandrow{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin-bottom:clamp(12px,2vh,22px)}
+.hero .brandrow .tag{margin:0}
+.brandbig{display:flex;align-items:center;gap:.32em;font:700 clamp(1.9rem,min(3vw,5.6vh),3rem)/1 var(--heading);letter-spacing:-.05em}
+.brandbig b{color:var(--green)}
+.bigmark{display:grid;place-items:center;width:1.1em;height:1.1em;border-radius:24%;background:#0f1a14;box-shadow:0 0 0 1px #48ed9f40,0 0 44px #2fd27a33}
+.bigmark svg{width:.86em;height:.86em}
+.fine{flex-wrap:wrap;row-gap:2px}.fine span{display:inline-flex;align-items:center;gap:10px}
+.alert{animation-iteration-count:1,1}
+/* three phones on wide screens: Chen Wei's card left, the Chinese draft right; decorative (aria-hidden, not tappable) */
+.stage{--side:calc(var(--size) * .76)}
+.stage .device:not(.side){z-index:1}.stage .alert{z-index:2}
+.device.side{position:absolute;width:var(--side);z-index:-1;cursor:default;pointer-events:none;top:50%;left:50%;opacity:.92;filter:brightness(.82)}
+.device.side .screen img{width:100%;height:auto}
+.device.side.l{transform:translate(-132%,-40%) rotate(-8deg)}
+.device.side.r{transform:translate(32%,-40%) rotate(8deg)}
+
+/* How it works, Plans and the questions in glass panels */
+#tour>.wrap,#plans>.wrap,#faq>.wrap{background:linear-gradient(180deg,#121a16b8,#0d1310);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.2vw,48px);box-shadow:0 24px 60px #00000038}
+#tour.section,#plans.section,#faq.section{border-bottom:0}
+
+/* How it works: the phone frame's 6px border inside its size (a screen is never trimmed); the screen note under the phone */
+.preview .zoom,.preview .zoom:has(#cards:not([hidden])),.preview .zoom:has(#language:not([hidden])){aspect-ratio:auto;width:calc((var(--ph) - 12px) * 390 / 844 + 12px)}
+#tour .zoom:after{content:none}
+.shotcol .caption{margin-top:12px;text-align:center}
+
+/* notes on the How it works screens: what the screen shows, and the plan a paid part needs. Narrow, at the picture box's
+   edges, so they hang off the phone instead of covering it; inside the fixed-height box, so nothing moves */
+.pins[hidden]{display:none}
+.pin{position:absolute;z-index:3;display:flex;align-items:center;gap:9px;max-width:min(46%,214px);padding:9px 12px 9px 9px;border-radius:14px;background:linear-gradient(120deg,#1c2c26f2,#102019eb);border:1px solid #c2fae038;box-shadow:0 12px 26px #0008,inset 0 1px #ffffff0d;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);line-height:1.25;pointer-events:none}
+.pin span,.pin b{display:block}
+.pin div>span{font-size:.7rem;font-weight:700;color:var(--a);letter-spacing:-.01em}
+.pin b{font:700 .84rem/1.26 var(--heading);letter-spacing:-.02em;margin-top:2px;color:var(--fg)}
+.pin .symbol{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--a) 14%,transparent);color:var(--a)}
+.pin .symbol svg{width:17px;height:17px;stroke-width:2}
+.pin.info{--a:#7fe9b8}.pin.need{--a:#ffbf70}.pin.late{--a:#ff8a6b}.pin.ai{--a:#9fd8ff}
+.plan-tag{display:inline-block;font-style:normal;font-size:.64rem;font-weight:700;letter-spacing:.02em;color:#04150e;background:var(--green);border-radius:20px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.pin.p1{right:2%;top:29%}.pin.p2{left:2%;bottom:21%}
+.pins[data-for=event] .p1{top:34%}.pins[data-for=event] .p2{bottom:auto;top:56%}
+.pins[data-for=day] .p1{left:2%;right:auto;top:4%}.pins[data-for=day] .p2{left:auto;right:2%;bottom:24%}
+.pin.translate{display:block;left:50%;right:auto;top:auto;bottom:6%;transform:translateX(-50%);width:min(88%,340px);max-width:none;padding:12px 15px 13px;--a:#9fd8ff}
+.translate .tr-head{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--a)}
+.translate .tr-head svg{width:16px;height:16px;stroke-width:2}
+.translate p{margin:6px 0 0;font-size:.88rem;line-height:1.42;color:var(--fg);letter-spacing:0}
+.translate .tr-mid{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.7rem;font-weight:700;color:#7fe9b8}
+.translate .tr-mid:before{content:"";width:18px;height:1px;background:#7fe9b8}
+.translate .tr-foot{margin-top:8px;padding-top:7px;border-top:1px solid #ffffff14;font-size:.7rem;color:#c4d3cc}
+.pins:not([hidden]) .pin{animation:pinIn .45s cubic-bezier(.2,.8,.2,1) both}
+.pins:not([hidden]) .p2{animation-delay:.18s}
+@keyframes pinIn{from{opacity:0;translate:0 10px}}
+
+/* footer: the Matrix look switch; the Join bar for phones (shown only below) */
+.links .lookbtn{margin-right:6px}
+.sticky{display:none}
+
+@media(min-width:761px){
+ h1{font-size:clamp(2.8rem,min(5vw,9.2vh),5rem)}
+ .hero .lead{margin-top:clamp(10px,1.8vh,18px)}
+ .hero .actions{margin-top:clamp(14px,2.4vh,26px)}
+ .hero .fine{margin-top:clamp(8px,1.4vh,14px)}
+ #tour>.wrap,#plans>.wrap{padding-block:clamp(14px,2.4vh,40px)}
+ #tour.section{padding-block:clamp(14px,2.4vh,56px)}
+ #tour .preview{--ph:clamp(330px,calc(100svh - 81px - 2 * clamp(14px,2.4vh,56px) - 2 * clamp(14px,2.4vh,40px) - 92px),540px)}
+ #plans.section{padding-block:clamp(14px,2.4vh,48px)}
+ /* the Plus list has nine lines: tight enough that all three cards still fit a 1280 x 600 window */
+ .planhead{margin-bottom:10px}
+ #plans .plan{padding:12px 20px 14px}
+ #plans .price{padding:4px 0 8px;margin-bottom:6px}
+ #plans .prices li{margin-top:2px;line-height:1.3}
+ #plans .terms{margin-top:8px}
+}
+@media(min-width:761px) and (max-width:900px){#tour .walk{grid-template-columns:1fr 1fr}.pin{max-width:min(56%,214px)}}
+/* tablets: the two notes frame the single phone, as on phones */
+@media(min-width:761px) and (max-width:1100px){.stage{padding-block:34px}.out{left:-6%;top:0}.in{right:-6%;top:auto;bottom:0}}
+@media(max-width:1100px){.device.side{display:none}}
+/* three phones: each note lies on a side phone and only touches the edge of the middle one, so Today stays readable */
+@media(min-width:1101px){
+ .alert{gap:10px;padding:11px 15px 11px 11px;border-radius:16px}
+ .alert .symbol{width:32px;height:32px}.alert .symbol svg{width:19px;height:19px}
+ .alert span{font-size:.76rem}.alert b{font-size:.92rem;margin-top:3px}
+ .out{left:auto;right:calc(50% + var(--size) / 2 - 14px)}.in{right:auto;left:calc(50% + var(--size) / 2 - 14px)}
+}
+
+@media(max-width:760px){
+ /* rhythm: 36 px between sections, no empty bands, smaller headings */
+ h2{font-size:clamp(1.85rem,8.2vw,2.3rem)}
+ .section{padding-block:36px}
+ #tour>.wrap,#plans>.wrap,#faq>.wrap{width:87%;padding:0;background:none;border:0;box-shadow:none;border-radius:0}
+ #tour.section,#plans.section,#faq.section{border-bottom:1px solid var(--line)}
+ html{scroll-padding-bottom:84px}
+ /* opening: the header already shows the logo, so the large one is for wider screens */
+ .hero .brandbig{display:none}
+ .brandrow{justify-content:center;margin-bottom:14px}
+ .intro{padding:26px 0 30px}
+ .hero .lead{margin-top:14px}
+ .hero .actions{margin-top:20px}
+ /* the two notes frame the phone (owner: "too large and blocking the screens"): smaller, one over the top bezel, one under
+    the bottom, so the screen itself stays clear */
+ .stage{margin-top:26px;padding-block:30px}
+ .alert{gap:8px;padding:8px 12px 8px 8px;border-radius:14px}
+ .alert .symbol{width:28px;height:28px}.alert .symbol svg{width:17px;height:17px}
+ .alert span{font-size:.75rem}.alert b{font-size:.84rem;margin-top:2px}
+ .out{left:-2%;top:0}.in{right:-2%;top:auto;bottom:0}
+ /* How it works: tabs, then the whole phone, then the step, so the phone fits a real iPhone screen with its tabs */
+ #tour.section{padding-block:28px 32px}
+ #tour .walk{display:flex;flex-direction:column;align-items:stretch}
+ #tour .tourtext{display:contents}
+ #tour .eyebrow{order:1;font-size:.78rem;margin-bottom:6px}
+ #tour h2{order:2;font-size:clamp(1.6rem,7.4vw,2.1rem);line-height:1.06}
+ #tour .tabrow{order:3;margin:14px 0 12px}#tour .tabs{margin:0}
+ #tour .tabs button{padding-bottom:6px;font-size:.92rem}
+ #tour .shotcol{order:4}
+ #tour #steps{order:5;margin-top:14px}
+ #tour .step h3{font-size:1.2rem}
+ #tour .step p{margin-top:6px;line-height:1.44;font-size:.98rem}
+ #tour .step p.ainote{font-size:.88rem}
+ #tour .preview{--ph:clamp(320px,calc(100svh - 300px),525px);height:calc(var(--ph) + 24px);min-height:0;margin-top:0;border-radius:22px}
+ #tour .caption{margin-top:8px}
+ .pin{max-width:52%;padding:7px 10px 7px 7px;gap:7px;border-radius:12px}
+ .pin .symbol{width:24px;height:24px}.pin .symbol svg{width:15px;height:15px}
+ .pin div>span{font-size:.72rem}.pin b{font-size:.8rem}
+ .pin.p1{right:1.5%;top:30%}.pin.p2{left:1.5%;bottom:20%}
+ .pins[data-for=event] .p1{top:33%}.pins[data-for=event] .p2{bottom:auto;top:55%}
+ .pins[data-for=day] .p1{left:1.5%;top:4%}.pins[data-for=day] .p2{right:1.5%;bottom:24%}
+ .pin.translate{width:94%;bottom:3%;padding:10px 12px 11px}
+ /* the phone above already shows the Chinese; the note gives its meaning */
+ .translate p[lang]{display:none}.translate p{font-size:.86rem;line-height:1.4}.translate .tr-mid{margin-top:6px;font-size:.75rem}.translate .tr-foot{font-size:.75rem}
+ /* privacy, plans, questions */
+ .band .safety{padding-block:30px;gap:12px}
+ #plans .switch{margin:16px auto 18px}
+ .plan{padding:18px 18px 16px}.plan h3{font-size:1.2rem}.price{padding:6px 0 10px;margin-bottom:8px}.amt{font-size:1.9rem}
+ .prices li{margin-top:6px;font-size:.93rem;line-height:1.4}.prices{gap:10px}
+ #plans .terms{margin-top:16px}
+ .faq h2{margin-bottom:14px}.faq summary{padding:16px 0}
+ .links{flex-wrap:wrap;gap:10px 18px}
+ /* the Join bar: on screen over Privacy, Plans and the questions; it steps aside for the opening's buttons, How it works,
+    the closing band and the footer (the script), and the header's Join button steps aside while it shows */
+ .sticky{display:flex;position:fixed;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9;min-height:54px;box-shadow:0 10px 30px #000a,0 0 28px #2fd27a40;transition:transform .3s,opacity .3s,visibility 0s}
+ .sticky.away{transform:translateY(150%);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility 0s .3s}
+ .actions-r .btn{transition:opacity .25s}html.stuck .actions-r .btn{opacity:0;visibility:hidden}
+}
+
+/* Matrix look: pure black, green monospace, square corners */
+:root[data-look=matrix]{--heading:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+:root[data-look=matrix] body{background-image:none}
+:root[data-look=matrix] #tour>.wrap,:root[data-look=matrix] #plans>.wrap,:root[data-look=matrix] #faq>.wrap{border-radius:2px;background:#041a08}
+:root[data-look=matrix] .bigmark,:root[data-look=matrix] .pin,:root[data-look=matrix] .plan-tag{border-radius:2px}
+:root[data-look=matrix] .pin{background:#020d04f2;border-color:#0f5a1c}
+:root[data-look=matrix] .pin b,:root[data-look=matrix] .translate p{color:var(--green)}
+:root[data-look=matrix] .plan-tag{background:var(--green);color:#000}
+@media(max-width:760px){:root[data-look=matrix] #tour>.wrap,:root[data-look=matrix] #plans>.wrap,:root[data-look=matrix] #faq>.wrap{background:none}}
+@media(max-width:760px){:root[data-look=matrix] .fine{font-size:.74rem;gap:7px}:root[data-look=matrix] .fine span{gap:7px}}

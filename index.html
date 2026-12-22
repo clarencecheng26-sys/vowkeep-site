@@ -18,8 +18,8 @@
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="VowKeep: never drop a follow-up or a promise">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="home.css">
-<noscript><style>.tabs,.switch,.zoom:after,.caption,.menu,.lookbtn{display:none}#steps{display:block!important}.step[hidden]{display:block!important;visibility:visible!important}.step{margin-block:23px;min-height:0}.device,.zoom{cursor:default}.tourtext h2{margin-bottom:24px}</style></noscript>
+<link rel="stylesheet" href="home.css?v=71cc833a">
+<noscript><style>.tabs,.switch,.zoom:after,.caption,.menu,.lookbtn,.sticky,.pins{display:none!important}#steps{display:block!important}.step[hidden]{display:block!important;visibility:visible!important}.step{margin-block:23px;min-height:0}.device,.zoom{cursor:default}.tourtext h2{margin-bottom:24px}</style></noscript>
 <script>try{if(localStorage.getItem('vk.look')==='matrix')document.documentElement.setAttribute('data-look','matrix')}catch(e){}</script>
 </head>
 <body id="top">
@@ -33,7 +33,7 @@
 <header>
 <div class="bar wrap">
 <a class="brand" href="#top" aria-label="VowKeep home"><svg aria-hidden="true"><use href="#logo"/></svg>VowKeep</a>
-<nav aria-label="Main navigation" id="nav"><a href="#tour">How it works</a><a href="#privacy">Privacy</a><a href="#plans">Plans</a><a href="#h-faq">FAQ</a><button id="lookbtn" class="lookbtn" type="button" aria-pressed="false">Matrix look</button></nav>
+<nav aria-label="Main navigation" id="nav"><a href="#tour">How it works</a><a href="#privacy">Privacy</a><a href="#plans">Plans</a><a href="#h-faq">FAQ</a></nav>
 <div class="actions-r">
 <a class="btn small" href="https://forms.gle/W3UCwRWU8LSgqYCk6">Join the beta</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
@@ -45,20 +45,23 @@
 <svg class="waves" viewBox="0 0 1550 810" preserveAspectRatio="none" aria-hidden="true"><use href="#mesh"/></svg>
 <div class="wrap intro">
 <div class="copy">
-<div class="tag">iPhone beta · Invites in early 2027</div>
+<div class="brandrow"><div class="brandbig" aria-hidden="true"><span class="bigmark"><svg><use href="#logo"/></svg></span><span>Vow<b>Keep</b></span></div>
+<div class="tag">iPhone beta · Invites in early 2027</div></div>
 <h1 id="headline">Never drop a <span>follow-up.</span></h1>
-<p class="lead">Scan a name card or type one line. VowKeep remembers what you promised and what you are waiting for, and reminds you at the right time.</p>
+<p class="lead">Scan a name card or type a quick note. VowKeep reminds you what you promised and what you’re waiting for.</p>
 <div class="actions">
 <a class="btn primary" href="https://forms.gle/W3UCwRWU8LSgqYCk6">Join the beta</a>
 <a href="#tour" class="btn watch"><svg class="icon" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" stroke-width="1.5"/><path d="M11 8.8 17.5 13 11 17.2Z" stroke-width="1.1" fill="currentColor"/></svg>See how it works</a>
 </div>
-<p class="fine">Free for testers <i></i> 2-minute form <i></i> Android next</p>
+<p class="fine"><span>Free to test</span> <span><i></i>2-minute signup</span> <span><i></i>Android next</span></p>
 </div>
 <div class="stage" aria-label="Two example reminders">
+<span class="device side l" aria-hidden="true"><span class="glass"><span class="screen"><span class="signal">9:41</span><img src="img/tour-cards.webp" alt="" width="780" height="1688" loading="lazy"><span class="homebar"></span></span></span></span>
+<span class="device side r" aria-hidden="true"><span class="glass"><span class="screen"><span class="signal">9:41</span><img src="img/tour-language.webp" alt="" width="780" height="1688" loading="lazy"><span class="homebar"></span></span></span></span>
 <button class="device" type="button" aria-label="Enlarge the Today screen" data-enlarge="day">
 <span class="glass"><span class="screen">
 <span class="signal" aria-hidden="true">9:41<svg viewBox="0 0 59 13" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="6" width="3" height="6" rx="1"/><rect x="9" y="3.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="1" width="3" height="11" rx="1"/><path d="M20 4Q27.5-2.5 35 4L33 6Q27.5 1.5 22 6ZM23 7Q27.5 3 32 7L30 9Q27.5 7 25 9ZM26 10Q27.5 8.5 29 10L27.5 12Z"/><rect x="38" y="1.5" width="18" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="40" y="3.5" width="14" height="6" rx="1.5"/><path d="M57 5q3 1.5 0 3Z"/></svg></span>
-<img id="day" src="img/day.png" alt="Today: the plan for the day and the next follow-up" width="780" height="2680">
+<img id="day" src="img/day.webp" alt="Today: the plan for the day and the next follow-up" width="780" height="2680">
 <span class="homebar"></span>
 </span></span>
 </button>
@@ -80,20 +83,26 @@
 <button type="button" class="playbtn" id="playbtn" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Pause</span></button>
 </div>
 <div id="steps" aria-live="off">
-<div class="step" id="step-cards"><h3 id="h-cards">Meet Chen Wei at the expo.</h3><p>Scan his name card and type one line. VowKeep saves him with a date to follow up.</p></div>
-<div class="step" id="step-event" hidden><h3 id="h-event">Find everyone you met.</h3><p>With event mode on, every card you scan is tagged with the expo, ready to follow up.</p></div>
-<div class="step" id="step-day" hidden><h3 id="h-day">Your day, in order.</h3><p>Everything due today in one list, most urgent first. Tap Done or Later.</p></div>
-<div class="step" id="step-language" hidden><h3 id="h-lang">Write in his language.</h3><p>Draft in Chinese and see what it says in English before you send it.</p><p class="ainote">AI can make mistakes. You read every draft and send it yourself.</p></div>
+<div class="step" id="step-cards"><h3 id="h-cards">Meet Chen Wei at the expo.</h3><p>Scan his card and save a note. He needs a quote for 40 containers a month from Shanghai to Singapore.</p></div>
+<div class="step" id="step-event" hidden><h3 id="h-event">Find everyone you met.</h3><p>Open the Asia Logistics Expo in Today. Chen Wei and five other contacts are ready for follow-up.</p></div>
+<div class="step" id="step-day" hidden><h3 id="h-day">Your day, in order.</h3><p>Everything due, most urgent first. Marcus’s quote is 2 days late, so it leads. Tap Done when sent, or Later.</p></div>
+<div class="step" id="step-language" hidden><h3 id="h-lang">Write to him in Chinese.</h3><p>VowKeep drafts the message in his language and shows what it says in English, so you know exactly what you are sending.</p><p class="ainote">AI can make mistakes. Review before sending.</p></div>
 </div>
-<p class="caption">Screens show invented example contacts. Tap a screen to enlarge it.</p>
 </div>
+<div class="shotcol">
 <div class="preview">
 <button class="zoom" type="button" data-enlarge="cards" aria-label="Enlarge the name card screen">
-<img id="cards" src="img/tour-cards.png" alt="Chen Wei’s page with his name card and the next follow-up" width="780" height="1688" loading="lazy">
-<img id="event" src="img/tour-event.png" alt="Today with the Asia Logistics Expo card and six people to follow up" width="780" height="1688" loading="lazy" hidden>
-<img id="dayPreview" src="img/tour-day.png" alt="Today: the plan for the day and the next follow-up" width="780" height="1688" loading="lazy" hidden>
-<img id="language" data-id="language" src="img/tour-language.png" alt="A draft in Chinese and what it says in English" width="780" height="1688" loading="lazy" hidden>
+<img id="cards" src="img/tour-cards.webp" alt="Chen Wei’s page with his name card and the next follow-up" width="780" height="1688" loading="lazy">
+<img id="event" src="img/tour-event.webp" alt="Today with the Asia Logistics Expo card and six people to follow up" width="780" height="1688" loading="lazy" hidden>
+<img id="dayPreview" src="img/tour-day.webp" alt="Today: the plan for the day and the next follow-up" width="780" height="1688" loading="lazy" hidden>
+<img id="language" data-id="language" src="img/tour-language.webp" alt="A draft in Chinese and what it says in English" width="780" height="1688" loading="lazy" hidden>
 </button>
+<div class="pins" data-for="cards" aria-hidden="true"><div class="pin info p1"><span class="symbol"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h4"/></svg></span><div><span>From his name card</span><b>Chen Wei · Huayang Electronics</b></div></div><div class="pin need p2"><span class="symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><div><span>Next step · Today</span><b>Follow up after the expo</b></div></div></div>
+<div class="pins" data-for="event" aria-hidden="true" hidden><div class="pin info p1"><span class="symbol"><svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="10" r="2.4"/><path d="M16 14.6c2.3 0 4 1.3 4.5 4"/></svg></span><div><span>Event mode</span><b>6 people from the Asia Logistics Expo</b></div></div><div class="pin ai p2"><span class="symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg></span><div><span>Event draft to everyone<i class="plan-tag">Pro</i></span><b>A first message to each, for you to check</b></div></div></div>
+<div class="pins" data-for="day" aria-hidden="true" hidden><div class="pin ai p1"><span class="symbol"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg></span><div><span>Brief me<i class="plan-tag">Plus</i></span><b>Puts your day in order</b></div></div><div class="pin late p2"><span class="symbol"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><span>2 days late</span><b>Send Marcus the revised quote</b></div></div></div>
+<div class="pins" data-for="language" aria-hidden="true" hidden><div class="pin translate"><span class="tr-head"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/></svg>AI draft in Chinese<i class="plan-tag">Plus</i></span><p lang="zh-Hans">关于上海到新加坡的海运，每月大约 40 个货柜，我可以在 12 月 4 日（星期五）前把报价发给您。</p><span class="tr-mid">What it says in English</span><p>For sea freight from Shanghai to Singapore, about 40 containers a month, I can send you a quote by Friday 4 December.</p><span class="tr-foot">AI can make mistakes. Check before you send.</span></div></div>
+</div>
+<p class="caption">Example contacts · Tap the screen to enlarge</p>
 </div>
 </div>
 </section>
@@ -110,9 +119,9 @@
 <div class="switch" role="group" aria-label="Billing period"><button type="button" aria-pressed="true" data-period="month">Monthly</button><button type="button" aria-pressed="false" data-period="year">Yearly</button></div></div>
 <div class="prices" aria-live="polite">
 <article class="plan"><h3>Free</h3><p class="price"><span class="amt">US$0</span></p><ul>
-<li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Unlimited contacts, reminders and to-dos</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Event mode and card scan</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>A small AI welcome allowance, once</li></ul></article>
+<li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Unlimited contacts, reminders and to&#8209;dos</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Event mode and card scan</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>A small AI welcome allowance, once</li></ul></article>
 <article class="plan"><h3>Plus</h3><p class="price"><span class="amt" data-month="6.99" data-year="59.99">US$6.99</span><span class="period">a month</span><noscript><span class="yearly">or US$59.99 a year</span></noscript></p><ul>
-<li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Everything in Free</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Monthly AI allowance</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Scan 10 cards at a time</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Draft to everyone: 10 runs a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Event draft to everyone: 1 try a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Meeting prep: 10 a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Brief me once a day</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Card photos in your export</li></ul></article>
+<li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Everything in Free</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Monthly AI allowance</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>AI drafts in their language, with the English meaning</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Scan 10 cards at a time</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Draft to everyone: 10 runs a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Event draft to everyone: 1 try a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Meeting prep: 10 a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Brief me once a day</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Card photos in your export</li></ul></article>
 <article class="plan"><h3>Pro</h3><p class="price"><span class="amt" data-month="9.99" data-year="84.99">US$9.99</span><span class="period">a month</span><noscript><span class="yearly">or US$84.99 a year</span></noscript></p><ul>
 <li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Everything in Plus</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>The largest AI allowance</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Draft to everyone: 30 runs a month, including everyone you met at an event</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Meeting prep: 40 a month</li><li><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Brief me twice a day</li></ul></article>
 </div>
@@ -163,12 +172,13 @@
 <p class="consent">We use your details only to invite you to the beta. Ask us to delete them any time.</p>
 </div></section>
 </main>
+<a class="btn primary sticky away" href="https://forms.gle/W3UCwRWU8LSgqYCk6">Join the beta</a>
 <footer class="wrap">
-<div class="foot"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>VowKeep</a><div class="links">
+<div class="foot"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>VowKeep</a><div class="links"><button id="lookbtn" class="lookbtn" type="button" aria-pressed="false">Matrix look</button>
 <a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete account</a>
 </div></div>
 <div class="credits"><span>VowKeep · Clarence Cheng, Singapore</span><a href="mailto:vowkeep.app@gmail.com">vowkeep.app@gmail.com</a><small>© 2026 Clarence Cheng. VowKeep™ and the VowKeep logo are trademarks of Clarence Cheng. All rights reserved.</small></div></footer>
-<dialog aria-labelledby="screenTitle"><div class="meta"><b id="screenTitle">Today</b><button type="button" aria-label="Close">×</button></div><img alt="Enlarged app screen" src="img/day.png" width="780" height="2680" loading="lazy"></dialog>
+<dialog aria-labelledby="screenTitle"><div class="meta"><b id="screenTitle">Today</b><button type="button" aria-label="Close">×</button></div><img alt="Enlarged app screen" src="img/day.webp" width="780" height="2680" loading="lazy"></dialog>
 <script>
 (function(){
 var one=function(s){return document.querySelector(s)},all=function(s){return [].slice.call(document.querySelectorAll(s))};
@@ -192,14 +202,15 @@ function show(k){
  press(one('[data-step='+k+']'),'[data-step]');
  all('.step').forEach(function(el){el.hidden=el.id!=='step-'+k});
  all('.zoom img').forEach(function(im){im.hidden=im.id!==(k==='day'?'dayPreview':k)});
+ all('.pins').forEach(function(x){x.hidden=x.dataset.for!==k});
  var zoom=one('.zoom');zoom.dataset.enlarge=k;zoom.setAttribute('aria-label','Enlarge the '+names[k]+' screen');
  if(!reduce&&zoom.animate)zoom.animate([{opacity:.5,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240});
 }
-/* the steps play by themselves every 5 seconds while the section is in view, until the visitor taps a step or Pause
+/* the steps play by themselves every 7.5 seconds (owner's refined file, 21 Dec: longer story lines) while the section is in view, until the visitor taps a step or Pause
    (owner, 20 Dec); never with Reduce Motion on; Pause is there because the content moves on its own (WCAG 2.2.2) */
-var STEP=5000,timer=null,stopped=reduce,inView=false;
+var STEP=7500,timer=null,stopped=reduce,inView=false,enlarged=false;
 if(reduce)one('#steps').setAttribute('aria-live','polite'); // read out only the steps a visitor picks, never every 5 seconds
-function playing(){return !stopped&&inView&&!document.hidden}
+function playing(){return !stopped&&inView&&!enlarged&&!document.hidden}
 function tick(){var i=tabs.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});show(tabs[(i+1)%tabs.length].dataset.step);restartFill()}
 function restartFill(){tabBox.classList.remove('auto');void tabBox.offsetWidth;if(!stopped)tabBox.classList.add('auto')}
 var wasPlaying=false;
@@ -228,7 +239,9 @@ var dialog=one('dialog');
 all('[data-enlarge]').forEach(function(b){b.addEventListener('click',function(){
  var k=b.dataset.enlarge,im=one('#'+k),big=one('dialog img');big.src=im.src;big.alt=im.alt;big.setAttribute('width',im.getAttribute('width'));big.setAttribute('height',im.getAttribute('height'));
  one('#screenTitle').textContent=names[k];if(dialog.showModal)dialog.showModal();dialog.scrollTop=0;
+ if(b.classList.contains('zoom')){enlarged=true;sync()}
 })});
+dialog.addEventListener('close',function(){if(enlarged){enlarged=false;sync()}});
 one('dialog button').addEventListener('click',function(){dialog.close()});
 dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close()});
 /* monthly or yearly prices */
@@ -237,6 +250,10 @@ all('[data-period]').forEach(function(b){b.addEventListener('click',function(){
  all('[data-month]').forEach(function(x){x.textContent='US$'+x.dataset[p]});
  all('.period').forEach(function(x){x.textContent=p==='year'?'a year':'a month'});
 })});
+/* 21 Dec (mixed design): the phone Join bar steps aside while the hero buttons or the closing band are on screen */
+var stick=document.querySelector('.sticky');
+if(stick&&'IntersectionObserver' in window){var near=[];var stickSeen=new IntersectionObserver(function(es){es.forEach(function(e){var i=near.indexOf(e.target);if(e.isIntersecting&&i<0)near.push(e.target);if(!e.isIntersecting&&i>=0)near.splice(i,1)});stick.classList.toggle('away',near.length>0);document.documentElement.classList.toggle('stuck',near.length===0)});
+ [document.querySelector('.hero .actions'),document.getElementById('tour'),document.getElementById('beta'),document.querySelector('footer')].forEach(function(t){if(t)stickSeen.observe(t)})}
 })();
 </script>
 </body>
