@@ -324,7 +324,7 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 520
 .pin .symbol svg{width:17px;height:17px;stroke-width:2}
 .pin.info{--a:#7fe9b8}.pin.need{--a:#ffbf70}.pin.late{--a:#ff8a6b}.pin.ai{--a:#9fd8ff}
 .plan-tag{display:inline-block;font-style:normal;font-size:.64rem;font-weight:700;letter-spacing:.02em;color:#04150e;background:var(--green);border-radius:20px;padding:1px 7px;margin-left:6px;vertical-align:1px}
-.pin.p1{right:2%;top:29%}.pin.p2{left:2%;bottom:21%}
+.pin.p1{right:2%;top:41%}.pin.p2{left:2%;bottom:9%}
 .pins[data-for=event] .p1{top:34%}.pins[data-for=event] .p2{bottom:auto;top:56%}
 .pins[data-for=day] .p1{left:2%;right:auto;top:4%}.pins[data-for=day] .p2{left:auto;right:2%;bottom:24%}
 .pin.translate{display:block;left:50%;right:auto;top:auto;bottom:6%;transform:translateX(-50%);width:min(88%,340px);max-width:none;padding:12px 15px 13px;--a:#9fd8ff}
@@ -408,7 +408,7 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 520
  .pin{max-width:52%;padding:7px 10px 7px 7px;gap:7px;border-radius:12px}
  .pin .symbol{width:24px;height:24px}.pin .symbol svg{width:15px;height:15px}
  .pin div>span{font-size:.72rem}.pin b{font-size:.8rem}
- .pin.p1{right:1.5%;top:30%}.pin.p2{left:1.5%;bottom:20%}
+ .pin.p1{right:1.5%;top:41%}.pin.p2{left:1.5%;bottom:8%}
  .pins[data-for=event] .p1{top:33%}.pins[data-for=event] .p2{bottom:auto;top:55%}
  .pins[data-for=day] .p1{left:1.5%;top:4%}.pins[data-for=day] .p2{right:1.5%;bottom:24%}
  .pin.translate{width:94%;bottom:3%;padding:10px 12px 11px}
