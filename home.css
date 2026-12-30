@@ -395,3 +395,4 @@ body{background-color:var(--bg);background-image:radial-gradient(ellipse 70% 520
 @media(min-width:761px) and (max-width:900px){nav{gap:15px;font-size:.86rem;white-space:nowrap}.bar{gap:14px}}
 #plans .para{margin-inline:auto;max-width:38em}
 .faq details p .textlink{margin:0;display:inline}
+.lead,.para,.closing p,.consent{text-wrap:pretty}
